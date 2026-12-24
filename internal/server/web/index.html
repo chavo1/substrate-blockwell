@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockwell</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="3D well with falling blocks"></canvas>
+
+<header>
+  <h1>Blockwell</h1>
+  <dl>
+    <div><dt>Score</dt><dd id="score">0</dd></div>
+    <div><dt>Best</dt><dd id="best">0</dd></div>
+    <div><dt>Level</dt><dd id="level">1</dd></div>
+    <div><dt>Layers</dt><dd id="layers">0</dd></div>
+  </dl>
+</header>
+
+<div id="next-label">Next</div>
+
+<section id="panel">
+  <h2 id="title">Connecting</h2>
+  <p id="message" role="status">Waking the actor.</p>
+  <button id="go" hidden>Start game</button>
+  <ul id="help">
+    <li><kbd>Arrows</kbd> move</li>
+    <li><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> rotate</li>
+    <li><kbd>S</kbd> down</li>
+    <li><kbd>Space</kbd> drop</li>
+    <li><kbd>P</kbd> pause</li>
+    <li>Drag to turn the well</li>
+  </ul>
+</section>
+
+<nav id="pad" aria-label="Touch controls">
+  <button data-key="ArrowLeft" aria-label="Left">&larr;</button>
+  <button data-key="ArrowUp" aria-label="Away">&uarr;</button>
+  <button data-key="ArrowDown" aria-label="Closer">&darr;</button>
+  <button data-key="ArrowRight" aria-label="Right">&rarr;</button>
+  <button data-key="KeyQ">Tip</button>
+  <button data-key="KeyW">Spin</button>
+  <button data-key="KeyE">Roll</button>
+  <button data-key="Space">Drop</button>
+  <button data-key="KeyP">Pause</button>
+</nav>
+
+<footer id="session"></footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>

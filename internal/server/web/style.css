@@ -1,0 +1,37 @@
+:root { color-scheme: dark; --ink: #eef1f7; --dim: #9aa6bd; --bg: #0c111c; --accent: #ffb547; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100dvh; overflow: hidden; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#view:active { cursor: grabbing; }
+header { position: fixed; inset: 0 auto auto 0; padding: 28px 32px; pointer-events: none; }
+h1 { margin: 0 0 22px; font-size: 26px; letter-spacing: -.02em; }
+dl { margin: 0; display: grid; gap: 14px; }
+dt { color: var(--dim); font-size: 14px; }
+dd { margin: 0; font-size: 28px; font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; }
+#next-label { position: fixed; top: 28px; right: 32px; width: 150px; text-align: center; color: var(--dim); font-size: 14px; pointer-events: none; }
+#panel { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(380px, calc(100vw - 32px)); padding: 28px; border-radius: 10px; background: #151c2bf2; box-shadow: 0 20px 60px #0009; }
+#panel h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.01em; }
+#panel p { margin: 0 0 18px; color: #c3cbdb; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+#go { width: 100%; padding: 12px; border-radius: 6px; background: var(--accent); color: #201400; font-weight: 650; }
+#go:hover { background: #ffc56e; }
+button:focus-visible { outline: 3px solid #7fb2ff; outline-offset: 2px; }
+#help { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; color: var(--dim); font-size: 14px; }
+kbd { padding: 1px 6px; border-radius: 4px; background: #26304a; color: var(--ink); font: 13px ui-monospace, monospace; }
+footer { position: fixed; left: 32px; bottom: 22px; color: var(--dim); font-size: 14px; pointer-events: none; }
+#pad { display: none; }
+@media (pointer: coarse), (max-width: 700px) {
+  header { padding: 14px 16px; right: 0; }
+  h1 { font-size: 18px; margin-bottom: 8px; }
+  dl { display: flex; gap: 20px; }
+  dd { font-size: 20px; }
+  dt { font-size: 13px; }
+  #next-label { top: 90px; right: 8px; width: 96px; }
+  #help { display: none; }
+  footer { display: none; }
+  #pad { position: fixed; inset: auto 0 0; padding: 10px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
+  #pad button { grid-column: span 3; min-height: 48px; border-radius: 6px; background: #1d273bd9; }
+  #pad button:nth-child(n+5) { grid-column: span 2; }
+  #pad button:nth-child(n+8) { grid-column: span 3; }
+}
