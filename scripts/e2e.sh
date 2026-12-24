@@ -5,7 +5,9 @@ need kubectl curl jq
 pids=()
 cleanup() {
   for p in "${pids[@]}"; do kill "$p" 2>/dev/null || true; done
-  kubectl ate delete actor e2e-a e2e-b -a "$ATESPACE" --ignore-not-found || true
+  for a in e2e-a e2e-b; do
+    if kubectl ate get actor "$a" -a "$ATESPACE" >/dev/null 2>&1; then kubectl ate delete actor "$a" -a "$ATESPACE" || true; fi
+  done
 }
 trap cleanup EXIT
 fail() { echo "FAIL: $*" >&2; exit 1; }
