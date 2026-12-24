@@ -22,5 +22,5 @@ spec:
         cpu: "1"
         memory: 512Mi
       requests:
-        cpu: 250m
+        cpu: 50m # what an idle worker needs, so the pool fits a small node
         memory: 512Mi # memory cannot be compressed, so request all of it
