@@ -58,4 +58,4 @@ bash scripts/down.sh        # delete the cluster
 
 ## Licence
 
-Apache 2.0. Blockwell includes [three.js](https://threejs.org), under the [MIT licence](internal/server/web/vendor/THREE-LICENSE).
+Apache 2.0. Blockwell includes [three.js](https://threejs.org), under the [MIT licence](NOTICE.md).
