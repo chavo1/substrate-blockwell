@@ -1,0 +1,26 @@
+# Physical capacity: two warm pods that any number of players share.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: blockwell
+---
+apiVersion: ate.dev/v1
+kind: WorkerPool
+metadata:
+  name: blockwell
+  namespace: blockwell
+  labels:
+    workload: blockwell # matched by workerSelector in the ActorTemplate
+spec:
+  replicas: 2
+  workerImage: ko://go.ate.dev/substrate/cmd/ateworker-gvisor
+  sandboxClasses:
+    - name: gvisor
+  template:
+    resources:
+      limits: # capacity shared by the actors on one worker
+        cpu: "1"
+        memory: 512Mi
+      requests:
+        cpu: 250m
+        memory: 512Mi # memory cannot be compressed, so request all of it

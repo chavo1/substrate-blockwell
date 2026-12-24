@@ -1,0 +1,56 @@
+# What one player's sandbox runs. Templates are immutable: to ship a new
+# version, copy this file under a new name and repoint suspended actors with
+#   kubectl ate update actor NAME --template=blockwell-v2 -a blockwell
+#
+# This is a Substrate API object, not a CRD. scripts/up.sh creates it with
+# `kubectl ate create actor-template` after ko turns ko:// into a digest.
+metadata:
+  atespace: blockwell
+  name: blockwell-v1
+workerSelector:
+  matchLabels:
+    workload: blockwell
+containers:
+  - name: game
+    image: ko://github.com/chavo1/substrate-blockwell/cmd/blockwell
+    args:
+      - -addr=:80
+      - -data=/data
+      - -actor-name-file=/run/ate/actor-name
+      - -wait-on-sigterm # an exited process cannot be suspended
+    # Resume returns only once this answers, so players never hit a cold port.
+    # It also removes the 20 second settling time before the golden snapshot.
+    wakeupProbe:
+      httpGet:
+        path: /readyz
+        port: 80
+      timeoutSeconds: 30
+    securityContext:
+      runAsUser: 65532
+      runAsGroup: 65532
+      capabilities:
+        drop: ["ALL"]
+    volumeMounts:
+      - name: data
+        mountPath: /data
+      - name: identity
+        mountPath: /run/ate
+resources:
+  limits:
+    cpuMillicores: 250
+    memoryBytes: 134217728 # 128Mi
+snapshotConfig:
+  # Keep RAM, so a game continues in the middle of a move.
+  preferredFidelity: SNAPSHOT_FIDELITY_MEMORY
+volumes:
+  # Survives when RAM cannot be restored, such as after a template change.
+  - name: data
+    durableDir: {}
+  # Files, not env vars: an env var would be frozen in the golden snapshot.
+  - name: identity
+    systemInfo:
+      dataSources:
+        - actorMetadata:
+            items:
+              - field: ACTOR_METADATA_FIELD_NAME
+                path: actor-name
