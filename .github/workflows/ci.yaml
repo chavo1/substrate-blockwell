@@ -1,0 +1,48 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: "1.27.x"
+          cache: false # no dependencies to cache
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test -race ./...
+      - run: shellcheck -x -P scripts scripts/*.sh
+
+  # Suspends and resumes real actors on a real cluster.
+  e2e:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: "1.27.x"
+          cache: false
+      - run: bash scripts/up.sh
+      - run: bash scripts/e2e.sh
+      - name: Diagnostics
+        if: failure()
+        run: |
+          export PATH="$PWD/.bin:$PATH"
+          kubectl get pods -A -o wide
+          kubectl ate get actors -A
+          kubectl ate get workers
+          kubectl ate get actor-templates -a blockwell -o yaml
+          kubectl logs -n ate-system -l app=atelet --tail=80 || true
+          kubectl events -A --types=Warning | tail -40
