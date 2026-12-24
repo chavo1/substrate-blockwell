@@ -16,6 +16,7 @@ if ! grep -qx kind-kind <<<"$(kubectl config get-contexts -o name)"; then
 fi
 kubectl config use-context kind-kind
 go run ./cmd/ate-setup deploy ate-system \
+  --sandbox-classes=gvisor \
   --credential-provider='{"name":"k8s.io"}' \
   --ingress-allowed-spiffe-ids=spiffe://cluster.local/ns/ate-system/sa/atenet-client
 
